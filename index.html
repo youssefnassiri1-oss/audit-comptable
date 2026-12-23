@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123a5e">
+<title>Audit Comptable — logiciel de contrôle des états de synthèse</title>
+<meta name="description" content="Logiciel d'audit comptable (SARL et SA, Maroc) : saisie des états de synthèse, situation nette et seuil du quart du capital, rapprochement bancaire, crédit de TVA, cohérence, ratios et continuité d'exploitation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a5e'/%3E%3Cpath d='M8 22l5-12 5 12M10 18h6M20 22V10h3a4 4 0 010 8h-3' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="titlebar">
+    <div class="brand"><span class="logo">AC</span><span>Audit Comptable</span></div>
+    <div class="dossier" id="dossier-label">Aucun dossier ouvert</div>
+    <div class="grow"></div>
+    <div class="badge-forme" id="badge-forme">SARL</div>
+    <div class="badge-sn" id="badge-sn">SN —</div>
+  </header>
+
+  <nav class="menubar" id="menubar">
+    <button data-menu="fichier">Fichier</button>
+    <button data-menu="saisie">Saisie</button>
+    <button data-menu="controles">Contrôles</button>
+    <button data-menu="analyse">Analyse</button>
+    <button data-menu="sortie">Sortie</button>
+    <button data-menu="aide">Aide</button>
+    <div class="grow"></div>
+    <button class="menu-right" id="btn-methode">Méthode &amp; références</button>
+  </nav>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="work">
+      <div class="workhead">
+        <div>
+          <h1 id="screen-title">Dossier</h1>
+          <div class="subtitle" id="screen-sub"></div>
+        </div>
+        <div class="workactions" id="screen-actions"></div>
+      </div>
+      <div class="screen" id="screen"></div>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span id="status-dossier">—</span>
+    <span class="sep"></span>
+    <span>Actif <b id="st-actif">—</b></span>
+    <span>Passif <b id="st-passif">—</b></span>
+    <span>Situation nette <b id="st-sn">—</b></span>
+    <span>Seuil <b id="st-seuil">—</b></span>
+    <span class="grow"></span>
+    <span id="status-anomalies">—</span>
+    <span class="sep"></span>
+    <span id="status-unite">KDH</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="iconbtn" id="modal-close" aria-label="Fermer">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="compute.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
