@@ -806,7 +806,7 @@
     openModal('À propos', `<p><b>Audit Comptable</b> — outil de contrôle des états de synthèse d'une SARL et d'une SA, sous les règles marocaines.</p>
       <p>Site statique, sans serveur : les données du dossier restent dans le navigateur de l'appareil et ne sont envoyées nulle part.</p>
       <p>Version de décembre 2026. Auteur : Youssef Nassiri.</p>
-      <p class="muted">Adresse : youssefnassiri1-oss.github.io/audit-comptable</p>`);
+      <p class="muted">Adresse : audit.quantumfinai.me</p>`);
   }
 
   /* ---------------- menus et démarrage ---------------- */
