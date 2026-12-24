@@ -145,7 +145,7 @@
       ['2 — Rapprochement bancaire', () => go('c2')], ['3 — Crédit de TVA', () => go('c3')], ['4 — Cohérence et seuils', () => go('c4')]],
     analyse: [['Ratios', () => go('ratios')], ['Continuité d\'exploitation', () => go('continuite')], ['Synthèse', () => go('synthese')]],
     sortie: [['Export et impression', () => go('export')], ['Classeur Excel', () => exportExcel()], ['Résultats CSV', () => exportCsv()], ['Saisie CSV', () => exportSaisie()]],
-    aide: [['Méthode et références', () => openMethode()], ['À propos de l\'outil', () => openAbout()]]
+    aide: [['Méthode et références', () => openMethode()], ['Assistant (Gemini)', () => { if (window.AuditAssistant) window.AuditAssistant.open(); }], ['À propos de l\'outil', () => openAbout()]]
   };
 
   /* ---------------- état ---------------- */
@@ -804,7 +804,8 @@
   }
   function openAbout() {
     openModal('À propos', `<p><b>Audit Comptable</b> — outil de contrôle des états de synthèse d'une SARL et d'une SA, sous les règles marocaines.</p>
-      <p>Site statique, sans serveur : les données du dossier restent dans le navigateur de l'appareil et ne sont envoyées nulle part.</p>
+      <p>Site statique, sans serveur : les données du dossier restent dans le navigateur de l'appareil. Aucune donnée n'est envoyée à l'éditeur de l'outil.</p>
+      <p>L'assistant (menu Aide ou bouton Assistant) interroge Gemini : si vous enregistrez votre propre clé, la question et le résumé chiffré du dossier en cours partent directement de votre navigateur vers Google. Sans clé, l'assistant reste fermé et rien ne sort de l'appareil.</p>
       <p>Version de décembre 2026. Auteur : Youssef Nassiri.</p>
       <p class="muted">Adresse : audit.quantumfinai.me</p>`);
   }
@@ -868,5 +869,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
     go('dossier');
   }
+  /* accès lecture seule pour les modules annexes (assistant) : état et résultats, sans toucher aux calculs */
+  window.AuditUI = { state: () => state, results: () => results() };
   document.addEventListener('DOMContentLoaded', init);
 })();

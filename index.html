@@ -7,7 +7,7 @@
 <title>Audit Comptable — logiciel de contrôle des états de synthèse</title>
 <meta name="description" content="Logiciel d'audit comptable (SARL et SA, Maroc) : saisie des états de synthèse, situation nette et seuil du quart du capital, rapprochement bancaire, crédit de TVA, cohérence, ratios et continuité d'exploitation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a5e'/%3E%3Cpath d='M8 22l5-12 5 12M10 18h6M20 22V10h3a4 4 0 010 8h-3' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -28,6 +28,7 @@
     <button data-menu="sortie">Sortie</button>
     <button data-menu="aide">Aide</button>
     <div class="grow"></div>
+    <button class="menu-right" id="btn-assistant">Assistant</button>
     <button class="menu-right" id="btn-methode">Méthode &amp; références</button>
   </nav>
 
@@ -66,8 +67,19 @@
   </div>
 </div>
 
-<script src="compute.js?v=2"></script>
-<script src="demo.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<div class="modal" id="asst" hidden>
+  <div class="modal-box asst-box">
+    <div class="modal-head">
+      <h2>Assistant — Gemini</h2>
+      <button class="iconbtn" id="asst-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body" id="asst-body"></div>
+  </div>
+</div>
+
+<script src="compute.js?v=3"></script>
+<script src="demo.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="assistant.js?v=3"></script>
 </body>
 </html>
