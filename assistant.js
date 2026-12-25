@@ -7,7 +7,7 @@
   const KEY_STORE = 'audit-comptable:gemini-key';
   const KEY_PAGE = 'https://aistudio.google.com/app/apikey';
   const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
-  const MODELS = ['gemini-helium', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+  const MODELS = ['gemini-helium', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
   const $ = (s, r) => (r || document).querySelector(s);
   let busy = false;
